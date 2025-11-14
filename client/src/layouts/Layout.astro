@@ -1,6 +1,9 @@
 ---
 import type { TBanner, THeader, TFooter } from '../types';
- import '../styles/global.css'
+import '../styles/global.css';
+
+import Banner from '../components/Banner.astro';
+import { glob } from 'astro/loaders';
 
 type TStrapiResponse<T = null> = {
   success: boolean;
@@ -43,9 +46,17 @@ type TGlobalData = {
   return data;
  }
 
- const globalData = await getStrapiGlobalData();
+const globalData = await getStrapiGlobalData();
 
- const banner = globalData.data?.banner
+if (globalData.error) {
+  console.error('Failed to fetch global data:', globalData.error.message);
+  throw new Error(globalData.error.message);
+}
+
+const { banner, header, footer } = globalData.data || {};
+ //const banner = globalData.data?.banner
+ //const header = globalData.data?.header;
+ //const footer = globalData.data?.footer;
 
 ---
 
@@ -59,7 +70,9 @@ type TGlobalData = {
 		<title>Astro Basics</title>
 	</head>
 	<body>
-    { banner?.isVisible && <div>{banner.description}</div>  }
+    { banner && <Banner data={banner} />  }
+    <div class="box">{JSON.stringify(header)}</div>
 		<!-- <slot /> -->
+     <div class="box">{JSON.stringify(footer)}</div>
 	</body>
 </html>
