@@ -26,7 +26,7 @@ export type TSocialLink = {
   id: number;
   label: string;
   href: string;
-  icon: TImage;
+  image: TImage;
 };
 
 export type TBanner = {
